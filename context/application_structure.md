@@ -30,7 +30,9 @@ The application should include the following public-facing pages. The given path
 - Login: POST /login { email:string, password:string }
 - Current user: GET /api/me
 - Logout: POST /logout
+
 Client requirements:
+
 - All auth/admin requests MUST send cookies: fetch { credentials: "include" }
 - After /sanctum/csrf-cookie, send X-XSRF-TOKEN header (from XSRF-TOKEN cookie) for state-changing requests.
 - Unauthenticated admin calls return 401. Invalid/missing CSRF may return 419.
