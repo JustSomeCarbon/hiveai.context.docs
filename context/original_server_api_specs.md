@@ -6,11 +6,11 @@ Payment is handled through Stripe.
 ## All API Response Shapes
 
 - Success:
-  { "success": true, "data": <any>, "message": "Operation successful" }
+  { "success": true, "data": any, "message": "Operation successful" }
     OR
   { "success": true, "message": "Operation successful" }
 - Error:
-  { "success": false, "error": "<string>", "code": "<string>" }
+  { "success": false, "error": string, "code": string }
 
 ## Error Codes
 
@@ -27,7 +27,7 @@ Payment is handled through Stripe.
 
 #### Products
 
-- GET `/api/products` -> data: PaginatedData<Product>
+- GET `/api/products` -> data: PaginatedData: Product
 - GET `/api/products/{slug}` -> data: Product
 
 #### Contact
@@ -50,7 +50,7 @@ Payment is handled through Stripe.
 
 #### Events
 
-- GET `/api/events` -> data: PaginatedData<Event>
+- GET `/api/events` -> data: PaginatedData: Event
 - GET `/api/events/{slug}` -> data: Event
 - POST `/api/events/registration/{event_id}`
   body: {name:string, email:string, phone?:string}
@@ -87,7 +87,7 @@ Cookie + auth is required for Admin endpoints.
 
 #### Staff & Admin accounts
 
-- GET `/api/users` -> data: Array<User>
+- GET `/api/users` -> data: Array: User
 - POST `/api/users`
   body: {name:string, email:string, password:string, is_admin:boolean}
   -> data: User
@@ -95,18 +95,18 @@ Cookie + auth is required for Admin endpoints.
 
 #### Images
 
-- GET `/api/products/images` -> data: PaginatedData<Image>
+- GET `/api/products/images` -> data: PaginatedData: Image
 - DELETE `/api/products/images/{id}` -> success/message
 
 #### Orders
 
-- GET `/api/orders` -> data: PaginatedData<Order>
+- GET `/api/orders` -> data: PaginatedData: Order
 - GET `/api/orders/status`
   returns Orders for given status: /api/orders/status?status=processing,paid,expired
-  -> data: Array<Order>
+  -> data: Array: Order
 - GET `/api/orders/complete`
   returns Orders that are marked as completed
-  -> data: PaginatedData<Order>
+  -> data: PaginatedData: Order
 - POST `/api/orders/complete/{order_id}`
   Mark an order as completed -> data: Order
 - POST `/api/orders/incomplete/{order_id}`
@@ -115,7 +115,7 @@ Cookie + auth is required for Admin endpoints.
 
 #### Contact
 
-- GET `/api/contact` -> data: PaginatedData<Contact>
+- GET `/api/contact` -> data: PaginatedData: Contact
 - DELETE `/api/contact/{id}` -> success/message
 
 #### Events
@@ -129,8 +129,8 @@ Cookie + auth is required for Admin endpoints.
 
 #### Event Registration
 
-- GET `/api/events/registrations` -> data: PaginatedData<EventRegistration>
-- GET `/api/events/registrations/{event_id}` -> data: PaginatedData<EventRegistration>
+- GET `/api/events/registrations` -> data: PaginatedData: EventRegistration
+- GET `/api/events/registrations/{event_id}` -> data: PaginatedData: EventRegistration
 - PATCH `/api/events/registrations/{id}` -> data: EventRegistration
 - DELETE `/api/events/registrations/{id}` -> success/message
 
@@ -145,11 +145,11 @@ Resource definitions are outlined below.
 Get resources based off standard resource shapes.
 Create/update resources based on create resource shapes.
 
-### PaginatedData<T>
+### PaginatedData: T
 
 total represents the total number of records available.
 {
-  items: Array<T>,
+  items: Array: T,
   pagination: {current_page:number, per_page:number, from:number, to:number, last_page:number, total:number, next_url:string, prev_url:string}
 }
 an example query looks like:
@@ -165,8 +165,8 @@ physical products do not have digital_assets within their variants
   description: string|null,
   type: "physical"|"digital",
   is_active: boolean,
-  images: Array<Image>,
-  variants: Array<Variant>,
+  images: Array: Image,
+  variants: Array: Variant,
   created_at: string // ISO-8601
 }
 ### Create Product Resource
@@ -182,7 +182,7 @@ physical products do not have digital_assets within their variants
     position: number,
     is_primary: boolean
   }>,
-  variants: Array<Variant>,
+  variants: Array: Variant,
 }
 ### Update Product Resource
 {
@@ -198,7 +198,7 @@ physical products do not have digital_assets within their variants
     position: number,
     is_primary: boolean
   }>,
-  variants?: Array<Variant>,
+  variants?: Array: Variant,
 }
 ### Variant Resource
 {
@@ -211,7 +211,7 @@ physical products do not have digital_assets within their variants
   width_cm: number|null,
   height_cm: number|null,
   inventory: Inventory,
-  digital_assets: Array<DigitalAsset>,
+  digital_assets: Array: DigitalAsset,
   created_at: string // ISO-8601
 }
 ### Create Variant Resource
@@ -324,7 +324,7 @@ open_registration determines if event is open for users to register for
   total_amount: number, // in cents
   status: "processing"|"paid"|"canceled"|"expired"|"refunded",
   completed: boolean,
-  details?: Array<OrderDetails>,
+  details?: Array: OrderDetails,
   shipping_address?: ShippingAddress,
   created_at: string // ISO-8601
 }
